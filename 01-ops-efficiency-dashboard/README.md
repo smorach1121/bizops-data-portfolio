@@ -1,34 +1,33 @@
 # 01 — Operational Efficiency Dashboard
 
 ## Business Problem
-Operations teams often rely on weekly averages to track ticket resolution against a **12-hour SLA**. When most tickets are resolved in **1 to 2 hours**, overall averages look healthy in status meetings, hiding the multi-day edge cases that drive customer escalations and missed SLAs.
+Operations teams often track ticket resolution against a **12-hour SLA** using simple averages and overall compliance rates. When most tickets resolve in **1 to 2 hours**, overall averages look healthy (7 hours or less) and compliance rates sit around **82% to 97%**, hiding the specific teams where a small tail of multi-day cases drives P90 delays and rising unit costs.
 
 ## Analytical Approach & Key Metrics
 1. **Cycle Time (Average vs. P90):**
    * Averages hide the long-tail delays that drive escalations.
-   * Tracking the **90th Percentile (P90)** alongside the average exposes where real operational friction lives.
-2. **Stage-Level SLA Compliance (12-Hour Target):**
-   * Measuring SLA only at final closure is reactive.
-   * Breaking compliance down across workflow stages (`Triage → Execution → QA`) allows teams to intervene before a ticket stretches into multiple days.
+   * Comparing the **90th Percentile (P90)** against the average reveals exactly where multi-day friction lives.
+2. **SLA Compliance Rate (12-Hour Target, 90% Goal):**
+   * Looking at compliance rate alongside P90 shows whether missed targets come from broad slowness or from a concentrated 10%–17% tail of multi-day tickets.
 3. **Cost per Processed Unit:**
    * Connecting resolution hours to unit cost turns an operational status report into an executive decision-making tool.
 
 ## Visual Analysis
 ![Operational Efficiency Analysis](./charts/cycle_time_vs_sla.png)
 
-### Key Findings (Last 7 Days: 420 Tickets, 12h SLA)
+### Key Findings (Last 7 Days: 430 Tickets, 12h SLA)
 
 | Team | Tickets | SLA Compliance (%) | Avg Cycle Time (hrs) | P90 Cycle Time (hrs) | Avg Cost / Ticket |
 |------|---------|--------------------|----------------------|----------------------|-------------------|
-| **Account Mgmt** | 105 | 96.2% | 2.5 | 2.0 | \$28.02 |
-| **Onboarding** | 105 | 82.9% | 7.8 | 34.8 | \$46.69 |
-| **Billing Ops** | 105 | 70.5% | 16.7 | 58.8 | \$66.24 |
-| **Technical Support** | 105 | 65.7% | 23.1 | 77.3 | \$89.81 |
+| **Account Mgmt** | 62 | 96.8% | 2.1 | 2.0 | \$27.29 |
+| **Onboarding** | 86 | 91.9% | 3.3 | 2.1 | \$35.93 |
+| **Billing Ops** | 114 | 82.5% | 7.3 | 34.3 | \$44.19 |
+| **Technical Support** | 168 | 88.7% | 7.4 | 35.8 | \$52.54 |
 
-* **Fast Majority vs. Multi-Day Tail:** Across all 420 tickets from the last 7 days, most resolve in 1 to 2 hours. However, multi-day outliers in Onboarding, Billing Ops, and Technical Support push **P90 cycle time to 34.8–77.3 hours** and pull SLA compliance down to **65.7%–82.9%**, while Account Management hits **96.2%**.
-* **Unit Cost Impact:** Multi-day escalations more than triple the average cost per ticket in Technical Support compared to Account Management (\$89.81 vs. \$28.02).
+* **High Overall Compliance, Hidden P90 Friction:** Account Management (96.8%) and Onboarding (91.9%) meet the 90% SLA goal with P90s around 2 hours. Billing Ops (82.5%) and Technical Support (88.7%) still average 7.3–7.4 hours (well under the 12h SLA), yet their **P90 spikes to 34.3h and 35.8h**, showing that their compliance gap is driven by multi-day escalations rather than everyday volume.
+* **Unit Cost Impact:** Multi-day escalations nearly double the average cost per ticket in Technical Support compared to Account Management (\$52.54 vs. \$27.29).
 
 ## Project Artifacts
 * [metrics_model.sql](./metrics_model.sql): Analytical SQL model using CTEs and percentile aggregations (`PERCENTILE_CONT`) to compute SLA compliance, P50/P90 cycle time, and average unit cost.
-* [ops_efficiency_dashboard.xlsx](./ops_efficiency_dashboard.xlsx): Interactive Excel workbook with 420 tickets across 7 days, randomized ticket IDs sorted by team and resolution time (`Ticket_Data`), dynamic formulas (`COUNTIF`, `AVERAGEIF`), and native executive charts (`Dashboard`).
+* [ops_efficiency_dashboard.xlsx](./ops_efficiency_dashboard.xlsx): Interactive Excel workbook with 430 tickets across 7 days stored in an Excel Table (`TicketDataTable`) with randomized ticket IDs sorted by team and resolution time, dynamic formulas (`COUNTIF`, `AVERAGEIF`), and native executive charts (`Dashboard`).
 * [charts/cycle_time_vs_sla.png](./charts/cycle_time_vs_sla.png): High-resolution visual summary comparing Average vs. P90 Cycle Time and 12-hour SLA Compliance.
